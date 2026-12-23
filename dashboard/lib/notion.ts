@@ -296,7 +296,7 @@ export async function createIntakeRecord(input: {
               text: {
                 content: input.flaggedInjection
                   ? `[SECURITY FLAG: possible prompt injection via ${input.source}]`
-                  : `Received via universal intake API (${input.source}) — pending n8n triage.`,
+                  : `Received via universal intake API (${input.source}): pending n8n triage.`,
               },
             },
           ],

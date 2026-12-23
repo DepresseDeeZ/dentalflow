@@ -72,7 +72,7 @@ export const DEMO_INQUIRIES: InquiryRecord[] = [
     summary: "Mixed intent: requests a checkup appointment and asks about a working student role.",
     missingInfo: "Clarify which department should handle follow-up first",
     draftReply:
-      "[BLOCKED BY SAFETY CHECK - REVIEW REQUIRED]\nMixed customer and applicant intent detected — route to human reviewer.",
+      "[BLOCKED BY SAFETY CHECK - REVIEW REQUIRED]\nMixed customer and applicant intent detected: route to human reviewer.",
     research: "",
     status: "Needs review",
     dedupeKey: "df_91d8e442ab3011ff",

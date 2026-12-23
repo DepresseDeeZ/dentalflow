@@ -39,8 +39,8 @@ export default async function DashboardOverviewPage() {
       <div className="space-y-6">
         <header className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Overview</h1>
-            <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            <h1 className="font-title text-2xl font-semibold tracking-tight">Overview</h1>
+            <p className="mt-1 text-sm text-[#797d86]">
               Counts from Notion, cached for 15 seconds on the server.
             </p>
           </div>
@@ -51,12 +51,12 @@ export default async function DashboardOverviewPage() {
           {kpis.map(({ label, value, icon: Icon }) => (
             <div key={label} className="card flex items-center justify-between p-5">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#797d86]">
                   {label}
                 </p>
-                <p className="mt-1.5 text-3xl font-semibold tabular-nums">{value}</p>
+                <p className="mt-1.5 font-mono text-3xl font-semibold tabular-nums">{value}</p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-[#00e599]">
+              <div className="flex h-10 w-10 items-center justify-center border border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-[#242628] dark:bg-[#000000] dark:text-[#00e599]">
                 <Icon className="h-5 w-5" />
               </div>
             </div>
@@ -66,12 +66,12 @@ export default async function DashboardOverviewPage() {
         <LazyOverviewCharts byType={byType} byUrgency={byUrgency} />
 
         <section className="card overflow-hidden">
-          <div className="border-b border-zinc-200 px-5 py-4 dark:border-white/[0.08]">
-            <h2 className="text-sm font-semibold">Recent Inquiries</h2>
+          <div className="border-b border-zinc-200 px-5 py-4 dark:border-[#242628]">
+            <h2 className="font-title text-sm font-semibold">Recent Inquiries</h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-zinc-200 bg-zinc-50 font-mono text-[11px] uppercase text-zinc-500 dark:border-white/[0.08] dark:bg-white/[0.02]">
+              <thead className="border-b border-zinc-200 bg-zinc-50 font-mono text-[11px] uppercase text-zinc-500 dark:border-[#242628] dark:bg-[#18191b] dark:text-[#797d86]">
                 <tr>
                   <th className="px-5 py-3">Name</th>
                   <th className="px-5 py-3">Summary</th>
@@ -80,9 +80,9 @@ export default async function DashboardOverviewPage() {
                   <th className="px-5 py-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-200 dark:divide-white/[0.06]">
+              <tbody className="divide-y divide-zinc-200 dark:divide-[#18191b]">
                 {items.slice(0, 5).map((item) => (
-                  <tr key={item.id} className="hover:bg-zinc-50 dark:hover:bg-white/[0.02]">
+                  <tr key={item.id} className="t-row hover:bg-zinc-50 dark:hover:bg-[#0c0d0d]">
                     <td className="px-5 py-3 font-medium whitespace-nowrap">{item.name}</td>
                     <td className="px-5 py-3 max-w-md truncate text-zinc-600 dark:text-zinc-300">
                       {item.summary}

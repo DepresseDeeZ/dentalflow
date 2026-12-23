@@ -11,9 +11,9 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: "DentalFlow — AI Business Operations Automation",
+  title: "DentalFlow | AI Operations Automation",
   description:
-    "Operations console and universal intake API for reliable AI triage, quality control, SSRF-safe research, and Notion reporting.",
+    "Operations console and intake API for message triage, quality checks, SSRF-safe research, and Notion reporting.",
 };
 
 export default function RootLayout({

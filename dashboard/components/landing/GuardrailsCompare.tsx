@@ -100,7 +100,7 @@ export function GuardrailsCompare() {
         <div className="border border-[#242628] bg-[#000000] p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#18191b] pb-3">
             <span className="font-mono text-xs text-white">
-              test-data/inquiries.json — Pre-LLM &amp; Post-LLM Gate Breakdown
+              test-data/inquiries.json | Pre-LLM &amp; Post-LLM Gate Breakdown
             </span>
             <span className="font-mono text-[10px] text-[#34d59a]">
               Verified with scripts/evaluate-results.py

@@ -25,7 +25,7 @@
 }
 
 .card {
-  @apply rounded-xl border border-zinc-200 bg-white dark:border-white/[0.08] dark:bg-[#0e1012];
+  @apply border border-zinc-200 bg-white dark:border-[#242628] dark:bg-[#0a0b0c];
   transition: border-color var(--t-dur-fast) var(--t-ease-out);
 }
 

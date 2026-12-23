@@ -1,7 +1,7 @@
 export function StatusBadge({ value }: { value: string }) {
   const v = value.toLowerCase();
   let cls =
-    "bg-slate-100 text-slate-700 ring-slate-600/20 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-500/30";
+    "bg-zinc-100 text-zinc-700 ring-zinc-600/20 dark:bg-[#18191b] dark:text-[#afb1b6] dark:ring-[#303236]";
 
   if (v === "high" || v === "error") {
     cls =
@@ -11,14 +11,14 @@ export function StatusBadge({ value }: { value: string }) {
       "bg-amber-50 text-amber-800 ring-amber-600/20 dark:bg-amber-950/60 dark:text-amber-300 dark:ring-amber-500/30";
   } else if (v === "approved" || v === "completed" || v === "low" || v === "active") {
     cls =
-      "bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-emerald-950/60 dark:text-emerald-300 dark:ring-emerald-500/30";
+      "bg-emerald-50 text-emerald-700 ring-emerald-600/20 dark:bg-[#0d221a] dark:text-[#00e599] dark:ring-[#39a57d]/40";
   } else if (v === "new" || v === "customer") {
     cls =
-      "bg-sky-50 text-sky-700 ring-sky-600/20 dark:bg-sky-950/60 dark:text-sky-300 dark:ring-sky-500/30";
+      "bg-sky-50 text-sky-700 ring-sky-600/20 dark:bg-sky-950/50 dark:text-[#ade0eb] dark:ring-[#648dff]/30";
   } else if (v === "applicant") {
     cls =
-      "bg-indigo-50 text-indigo-700 ring-indigo-600/20 dark:bg-indigo-950/60 dark:text-indigo-300 dark:ring-indigo-500/30";
+      "bg-indigo-50 text-indigo-700 ring-indigo-600/20 dark:bg-indigo-950/60 dark:text-[#b8adeb] dark:ring-[#648dff]/30";
   }
 
-  return <span className={`badge ${cls}`}>{value}</span>;
+  return <span className={`badge font-mono ${cls}`}>{value}</span>;
 }

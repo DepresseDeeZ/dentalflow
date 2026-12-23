@@ -28,13 +28,21 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex w-full flex-col border-b border-zinc-200 bg-white dark:border-white/[0.08] dark:bg-[#0b0d0e] md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-b-0 md:border-r">
-      <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-4 dark:border-white/[0.08]">
-        <Link href="/" className="flex items-center gap-2.5 t-press">
-          <img src="/logo.svg" alt="DentalFlow" width={28} height={28} className="h-7 w-7 rounded-md" />
+    <aside className="flex w-full flex-col border-b border-zinc-200 bg-white dark:border-[#303236] dark:bg-[#000000] md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0 md:border-b-0 md:border-r">
+      <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-4 dark:border-[#303236]">
+        <Link href="/" className="t-press flex items-center gap-2.5">
+          <img
+            src="/logo.svg"
+            alt="DentalFlow"
+            width={28}
+            height={28}
+            className="h-7 w-7 rounded-md"
+          />
           <div>
-            <p className="text-sm font-semibold tracking-tight leading-none">DentalFlow</p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+            <p className="font-title text-sm font-semibold tracking-tight leading-none">
+              DentalFlow
+            </p>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-[#797d86]">
               ops console
             </p>
           </div>
@@ -49,32 +57,34 @@ export function Sidebar() {
             <Link
               key={href}
               href={href}
-              className={`flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+              className={`t-row flex items-center gap-2.5 whitespace-nowrap border-l-2 px-3 py-2 text-sm font-medium ${
                 active
-                  ? "bg-[#00e599]/10 text-emerald-700 ring-1 ring-inset ring-[#00e599]/25 dark:text-[#00e599]"
-                  : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.04] dark:hover:text-zinc-100"
+                  ? "border-[#00e599] bg-zinc-100 text-zinc-900 dark:bg-[#18191b] dark:text-white"
+                  : "border-transparent text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-[#94979e] dark:hover:bg-[#0c0d0d] dark:hover:text-white"
               }`}
             >
-              <Icon className="h-4 w-4 shrink-0" />
+              <Icon
+                className={`h-4 w-4 shrink-0 ${active ? "text-[#00e599]" : ""}`}
+              />
               <span>{label}</span>
             </Link>
           );
         })}
 
-        <div className="hidden md:block my-2 border-t border-zinc-200 dark:border-white/[0.08]" />
+        <div className="my-2 hidden border-t border-zinc-200 dark:border-[#242628] md:block" />
         <Link
           href="/"
-          className="hidden md:flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-white/[0.04] dark:hover:text-zinc-200"
+          className="t-row hidden items-center gap-2.5 border-l-2 border-transparent px-3 py-2 text-sm font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-[#797d86] dark:hover:bg-[#0c0d0d] dark:hover:text-white md:flex"
         >
           <Home className="h-4 w-4 shrink-0" />
           <span>Landing Page</span>
         </Link>
       </nav>
 
-      <div className="hidden border-t border-zinc-200 p-4 text-xs text-zinc-500 dark:border-white/[0.08] md:block">
+      <div className="hidden border-t border-zinc-200 p-4 text-xs text-zinc-500 dark:border-[#242628] dark:text-[#797d86] md:block">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#00e599]" />
-          <span className="font-mono text-[11px] text-zinc-700 dark:text-zinc-300">
+          <span className="h-2 w-2 rounded-full bg-[#00e599] df-pulse-dot" />
+          <span className="font-mono text-[11px] text-zinc-700 dark:text-[#afb1b6]">
             synthetic_mode: true
           </span>
         </div>

@@ -1,12 +1,23 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ServiceIcon, type ServiceBrand } from "../BrandIcons";
 
-const PILLARS = [
+const PILLARS: Array<{
+  level: string;
+  title: string;
+  desc: string;
+  href: string;
+  brand: ServiceBrand;
+  heightClass: string;
+  defaultFull: boolean;
+  visual: React.ReactNode;
+}> = [
   {
     level: "L01",
     title: "Router",
     desc: "Validates form input and classifies inquiries into strict JSON with confidence gating.",
     href: "/dashboard",
+    brand: "n8n",
     heightClass: "md:min-h-[340px]",
     defaultFull: false,
     visual: (
@@ -28,6 +39,7 @@ const PILLARS = [
     title: "Trust & QC",
     desc: "FNV-1a deduplication, 2nd AI QC check, German reply drafts, and safety filtering.",
     href: "/review",
+    brand: "gemini",
     heightClass: "md:min-h-[290px]",
     defaultFull: false,
     visual: (
@@ -47,6 +59,7 @@ const PILLARS = [
     title: "Reporting",
     desc: "Monday Notion rollups and a 20-message synthetic German evaluation suite.",
     href: "/reports",
+    brand: "notion",
     heightClass: "md:min-h-[245px]",
     defaultFull: false,
     visual: (
@@ -65,6 +78,7 @@ const PILLARS = [
     title: "SSRF Research",
     desc: "Pure-JS private IP blocklist, HTML stripping, and quote-backed company findings.",
     href: "/research",
+    brand: "globe",
     heightClass: "md:min-h-[375px]",
     defaultFull: false,
     visual: (
@@ -87,6 +101,7 @@ const PILLARS = [
     title: "Ops Console",
     desc: "Server-only Notion layer with 15s cache, O(1) indexes, and optimistic approvals.",
     href: "/dashboard",
+    brand: "console",
     heightClass: "md:min-h-[225px]",
     defaultFull: true,
     visual: (
@@ -123,7 +138,8 @@ export function HeroPillars() {
         >
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-[#00e599]">
+              <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#00e599]">
+                <ServiceIcon brand={pillar.brand} className="h-3.5 w-3.5" />
                 {pillar.level}
               </span>
               <ArrowUpRight className="h-3.5 w-3.5 text-[#61646b] transition-colors group-hover:text-[#00e599]" />

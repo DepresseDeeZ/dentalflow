@@ -4,6 +4,7 @@ import { CopyCodeBlock } from "@/components/CopyCodeBlock";
 import { CtaCopyPill } from "@/components/landing/CtaCopyPill";
 import { HeroPillars } from "@/components/landing/HeroPillars";
 import { ScrollLightningShowcase } from "@/components/landing/ScrollLightningShowcase";
+import { SmoothScrollChoreographer } from "@/components/landing/SmoothScrollChoreographer";
 
 const STACK_LOGOS = [
   "n8n Community",
@@ -125,6 +126,7 @@ const BENTO_FEATURES = [
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#000000] text-white">
+      <SmoothScrollChoreographer />
       {/* A. Announcement Bar */}
       <div className="relative flex h-9 items-center justify-center overflow-hidden border-b border-[#303236] bg-[#18191b] px-4">
         <div
@@ -214,6 +216,7 @@ export default function LandingPage() {
           src="/images/hero-backdrop.jpg"
           alt=""
           aria-hidden="true"
+          data-gsap-parallax
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom opacity-85"
         />
         <div
@@ -226,11 +229,11 @@ export default function LandingPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1600px] px-5 pb-14 pt-16 md:px-8 md:pt-24">
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#94979e]">
+          <p className="gsap-hero font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#94979e]">
             Business automation system · 100% synthetic data
           </p>
 
-          <h1 className="mt-5 max-w-4xl font-title text-balance text-[40px] font-medium leading-[1.1] tracking-[-0.04em] text-white sm:text-[52px] lg:text-[64px]">
+          <h1 className="gsap-hero mt-5 max-w-4xl font-title text-balance text-[40px] font-medium leading-[1.1] tracking-[-0.04em] text-white sm:text-[52px] lg:text-[64px]">
             Automate practice intake with{" "}
             <a
               href="#level-01"
@@ -241,13 +244,13 @@ export default function LandingPage() {
             .
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#94979e] sm:text-lg">
+          <p className="gsap-hero mt-6 max-w-2xl text-base leading-relaxed text-[#94979e] sm:text-lg">
             Connect any contact form to self-hosted n8n, Gemini 3.6 Flash, and Notion. Inspect
-            every real workflow graph below — from input validation and FNV-1a deduplication to
+            every real workflow graph below, from input validation and FNV-1a deduplication to
             centralized Error Log handling and SSRF-safe website research.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="gsap-hero mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/dashboard"
               className="t-press inline-flex h-11 items-center gap-2 rounded-full bg-white px-7 text-sm font-medium text-black hover:bg-[#c9cbcf]"
@@ -282,8 +285,8 @@ export default function LandingPage() {
       {/* D. Scroll-Linked Lightning Rail + Full Live Interactive 01–05 n8n Graphs */}
       <ScrollLightningShowcase />
 
-      {/* E. Editorial Light-Mint Break — 4-Column #CDDFD7 Bento Grid + API Snippet */}
-      <section id="connect" className="scroll-mt-16 bg-[#E4F1EB] py-20 text-black md:py-28">
+      {/* E. Editorial Light-Mint Break: 4-Column #CDDFD7 Bento Grid + API Snippet */}
+      <section id="connect" data-gsap-reveal className="scroll-mt-16 bg-[#E4F1EB] py-20 text-black md:py-28">
         <div className="mx-auto max-w-[1440px] px-5 md:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-2xl">
@@ -325,11 +328,12 @@ export default function LandingPage() {
       </section>
 
       {/* F. Bottom Monolith CTA with Nano Banana Isometric Backdrop */}
-      <section className="relative overflow-hidden border-t border-[#303236] bg-[#151617] py-24 md:py-32">
+      <section data-gsap-reveal className="relative overflow-hidden border-t border-[#303236] bg-[#151617] py-24 md:py-32">
         <img
           src="/images/cta-backdrop.jpg"
           alt=""
           aria-hidden="true"
+          data-gsap-parallax
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom opacity-85"
         />
         <div
