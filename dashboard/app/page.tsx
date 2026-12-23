@@ -2,9 +2,8 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight, Github } from "lucide-react";
 import { CopyCodeBlock } from "@/components/CopyCodeBlock";
 import { CtaCopyPill } from "@/components/landing/CtaCopyPill";
-import { GuardrailsCompare } from "@/components/landing/GuardrailsCompare";
 import { HeroPillars } from "@/components/landing/HeroPillars";
-import { InteractiveTriageFlow } from "@/components/landing/InteractiveTriageFlow";
+import { ScrollLightningShowcase } from "@/components/landing/ScrollLightningShowcase";
 
 const STACK_LOGOS = [
   "n8n Community",
@@ -147,7 +146,7 @@ export default function LandingPage() {
         </Link>
       </div>
 
-      {/* B. Sticky Pure-Black Header (zero backdrop-blur for smooth scrolling) */}
+      {/* B. Sticky Pure-Black Header (no backdrop-blur for smooth scrolling) */}
       <header className="sticky top-0 z-50 h-16 border-b border-[#303236] bg-[#000000]">
         <div className="mx-auto flex h-full max-w-[1600px] items-center justify-between px-5 md:px-8">
           <div className="flex items-center gap-10 lg:gap-16">
@@ -165,17 +164,17 @@ export default function LandingPage() {
             </Link>
 
             <nav className="hidden items-center gap-7 text-[15px] tracking-[-0.01em] text-[#afb1b6] md:flex">
-              <a href="#triage" className="transition-colors hover:text-white">
-                Triage
+              <a href="#level-01" className="transition-colors hover:text-white">
+                Workflows
               </a>
-              <a href="#architecture" className="transition-colors hover:text-white">
-                Architecture
+              <a href="#level-02" className="transition-colors hover:text-white">
+                Error Log
               </a>
-              <a href="#guardrails" className="transition-colors hover:text-white">
-                Guardrails
+              <a href="#level-04" className="transition-colors hover:text-white">
+                SSRF Research
               </a>
               <a href="#connect" className="transition-colors hover:text-white">
-                Connect API
+                Intake API
               </a>
               <Link href="/reports" className="transition-colors hover:text-white">
                 Reports
@@ -209,28 +208,43 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* C. Hero & 5-Column Staggered Pillars */}
-      <section className="border-b border-[#242628] bg-[#000000]">
-        <div className="mx-auto max-w-[1600px] px-5 pb-14 pt-16 md:px-8 md:pt-24">
+      {/* C. Hero with Nano Banana Prism Backdrop & 5-Column Staggered Pillars */}
+      <section className="relative overflow-hidden border-b border-[#242628] bg-[#000000]">
+        <img
+          src="/images/hero-backdrop.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom opacity-85"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#000000] via-[#000000]/75 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#000000] to-transparent"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1600px] px-5 pb-14 pt-16 md:px-8 md:pt-24">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#94979e]">
             Business automation system · 100% synthetic data
           </p>
 
-          <h1 className="mt-5 max-w-4xl text-balance text-[40px] font-medium leading-[1.1] tracking-[-0.04em] text-white sm:text-[52px] lg:text-[64px]">
+          <h1 className="mt-5 max-w-4xl font-title text-balance text-[40px] font-medium leading-[1.1] tracking-[-0.04em] text-white sm:text-[52px] lg:text-[64px]">
             Automate practice intake with{" "}
             <a
-              href="#architecture"
+              href="#level-01"
               className="underline decoration-[#39a57d] decoration-dashed decoration-2 underline-offset-8 transition-colors hover:text-[#cae6dc]"
             >
-              verified guardrails
+              live n8n guardrails
             </a>
             .
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#94979e] sm:text-lg">
-            Connect any contact form to self-hosted n8n, Gemini 3.6 Flash, and Notion. Classify
-            customer requests, job applications, and spam, draft German replies, and hold every
-            uncertain output for human approval.
+            Connect any contact form to self-hosted n8n, Gemini 3.6 Flash, and Notion. Inspect
+            every real workflow graph below — from input validation and FNV-1a deduplication to
+            centralized Error Log handling and SSRF-safe website research.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -241,19 +255,19 @@ export default function LandingPage() {
               Open dashboard
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/setup"
-              className="t-press inline-flex h-11 items-center rounded-full border border-[#494b50] bg-white/[0.02] px-7 text-sm font-medium text-white hover:border-white/60"
+            <a
+              href="#level-01"
+              className="t-press inline-flex h-11 items-center rounded-full border border-[#494b50] bg-black/50 px-7 text-sm font-medium text-white hover:border-white/60"
             >
-              Setup &amp; connect guide
-            </Link>
+              Explore 01–05 graphs
+            </a>
           </div>
 
           <HeroPillars />
         </div>
 
         {/* Monochrome Tech Stack Marquee */}
-        <div className="df-marquee-wrap overflow-hidden border-t border-[#18191b] py-6">
+        <div className="df-marquee-wrap relative z-10 overflow-hidden border-t border-[#18191b] bg-[#000000]/80 py-6">
           <div className="df-marquee-track items-center gap-14 whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em] text-[#797d86]">
             {[...STACK_LOGOS, ...STACK_LOGOS].map((label, idx) => (
               <span key={`${label}-${idx}`} className="inline-flex items-center gap-3">
@@ -265,200 +279,10 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* D. Section 01 — Interactive Triage Flow */}
-      <section id="triage" className="scroll-mt-16 bg-[#000000] py-20 md:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-          <div className="flex items-center justify-between border-b border-[#242628] pb-4">
-            <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white">
-              <span className="inline-block h-2 w-2 bg-[#00e599]" />
-              Automate with guardrails
-            </span>
-            <span className="font-mono text-xs text-[#61646b]">01</span>
-          </div>
+      {/* D. Scroll-Linked Lightning Rail + Full Live Interactive 01–05 n8n Graphs */}
+      <ScrollLightningShowcase />
 
-          <h2 className="mt-8 max-w-5xl text-[32px] font-medium leading-[1.12] tracking-[-0.04em] sm:text-[44px] lg:text-[52px] md:indent-24">
-            <span className="text-white">Built for real operations.</span>{" "}
-            <span className="text-[#797d86]">
-              Inspect how every incoming German message flows through validation, Gemini triage,
-              QC checks, and human review.
-            </span>
-          </h2>
-
-          <InteractiveTriageFlow />
-        </div>
-      </section>
-
-      {/* E. Editorial Light-Mint Break 1 — Architecture Packet Diagram */}
-      <section id="architecture" className="scroll-mt-16 bg-[#E4F1EB] py-20 text-black md:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#0d221a]">
-            Architecture
-          </p>
-
-          <h2 className="mt-5 max-w-5xl text-[32px] font-medium leading-[1.12] tracking-[-0.04em] text-black sm:text-[44px] lg:text-[56px] md:indent-24">
-            <mark className="bg-[#39a57d]/45 px-1.5 text-black">Decoupled intake</mark>,
-            deterministic gates, and{" "}
-            <mark className="bg-[#39a57d]/45 px-1.5 text-black">server-only Notion storage</mark>.
-          </h2>
-
-          <div className="my-10 h-px w-full bg-[#797d86]/45" />
-
-          <div className="grid gap-6 md:grid-cols-12 md:items-end">
-            <p className="text-base leading-relaxed text-[#18191b] md:col-span-5">
-              Every secret stays inside encrypted n8n credentials or server environment variables.
-              Public forms hit a validated API route, automated runs pass dual AI gates, and the
-              dashboard serves cached snapshots in ~110 kB of initial JS.
-            </p>
-            <div className="flex md:col-span-7 md:justify-end">
-              <Link
-                href="/automations"
-                className="t-press inline-flex h-11 items-center gap-2 rounded-full bg-black px-7 text-sm font-medium text-white hover:bg-[#1a1a1a]"
-              >
-                Inspect 6 workflows
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Sharp Architectural Flow Diagram */}
-          <div className="mt-12 overflow-x-auto border border-[#797d86]/50 bg-[#0d221a] p-6">
-            <svg
-              viewBox="0 0 1120 220"
-              className="min-w-[820px] w-full"
-              role="img"
-              aria-label="DentalFlow end-to-end architecture diagram"
-            >
-              {/* Connection rails */}
-              <line x1="180" y1="110" x2="250" y2="110" stroke="#34d59a" strokeWidth="2" className="df-flow-line" />
-              <line x1="430" y1="110" x2="500" y2="110" stroke="#34d59a" strokeWidth="2" className="df-flow-line" />
-              <line x1="690" y1="110" x2="760" y2="110" stroke="#34d59a" strokeWidth="2" className="df-flow-line" />
-              <line x1="920" y1="110" x2="965" y2="110" stroke="#00e599" strokeWidth="2" className="df-flow-line" />
-
-              {/* Node 1: External Forms */}
-              <rect x="20" y="64" width="160" height="92" fill="#000000" stroke="#39a57d" strokeWidth="1.25" />
-              <text x="100" y="96" textAnchor="middle" fill="#00e599" fontSize="10" fontFamily="monospace">
-                INPUT LAYER
-              </text>
-              <text x="100" y="118" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="600">
-                Any Web Form
-              </text>
-              <text x="100" y="138" textAnchor="middle" fill="#94979e" fontSize="10" fontFamily="monospace">
-                OnePage · Webflow · n8n
-              </text>
-
-              {/* Node 2: Security Gate */}
-              <rect x="250" y="64" width="180" height="92" fill="#000000" stroke="#39a57d" strokeWidth="1.25" />
-              <text x="340" y="96" textAnchor="middle" fill="#00e599" fontSize="10" fontFamily="monospace">
-                SECURITY GATE
-              </text>
-              <text x="340" y="118" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="600">
-                Validate &amp; SSRF
-              </text>
-              <text x="340" y="138" textAnchor="middle" fill="#94979e" fontSize="10" fontFamily="monospace">
-                429 · 32 KB · FNV-1a
-              </text>
-
-              {/* Node 3: n8n + Gemini */}
-              <rect x="500" y="54" width="190" height="112" fill="#000000" stroke="#00e599" strokeWidth="1.5" />
-              <text x="595" y="88" textAnchor="middle" fill="#00e599" fontSize="10" fontFamily="monospace">
-                AUTOMATION ENGINE
-              </text>
-              <text x="595" y="112" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="600">
-                n8n + Gemini 3.6 Flash
-              </text>
-              <text x="595" y="134" textAnchor="middle" fill="#cae6dc" fontSize="10" fontFamily="monospace">
-                Classify → QC → Draft → Safety
-              </text>
-              <text x="595" y="150" textAnchor="middle" fill="#797d86" fontSize="9" fontFamily="monospace">
-                Retries 3× · Error Handler
-              </text>
-
-              {/* Node 4: Notion 4-DB Store */}
-              <rect x="760" y="64" width="160" height="92" fill="#000000" stroke="#39a57d" strokeWidth="1.25" />
-              <text x="840" y="96" textAnchor="middle" fill="#00e599" fontSize="10" fontFamily="monospace">
-                DATA STORE
-              </text>
-              <text x="840" y="118" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="600">
-                Notion (4 DBs)
-              </text>
-              <text x="840" y="138" textAnchor="middle" fill="#94979e" fontSize="10" fontFamily="monospace">
-                Inq · Err · Rep · Res
-              </text>
-
-              {/* Node 5: Next.js Console */}
-              <rect x="965" y="64" width="135" height="92" fill="#00e599" stroke="#00e599" strokeWidth="1.25" />
-              <text x="1032" y="96" textAnchor="middle" fill="#0d221a" fontSize="10" fontFamily="monospace" fontWeight="700">
-                OPS CONSOLE
-              </text>
-              <text x="1032" y="118" textAnchor="middle" fill="#000000" fontSize="13" fontWeight="700">
-                Next.js 15
-              </text>
-              <text x="1032" y="138" textAnchor="middle" fill="#0d221a" fontSize="10" fontFamily="monospace">
-                ISR 15s · Cache
-              </text>
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      {/* F. Charcoal Technical Deep-Dive — Guardrails Compare + 3-Col Metrics */}
-      <section id="guardrails" className="scroll-mt-16 bg-[#18191b] py-20 text-white md:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-          <div className="flex items-center justify-between border-b border-[#303236] pb-4">
-            <span className="font-mono text-xs uppercase tracking-[0.12em] text-white">
-              Reliability &amp; Evaluation
-            </span>
-            <span className="font-mono text-xs text-[#61646b]">02</span>
-          </div>
-
-          <h2 className="mt-8 mb-10 max-w-4xl text-[32px] font-medium leading-[1.12] tracking-[-0.04em] sm:text-[44px] lg:text-[52px]">
-            <span className="text-white">Measured safety gates.</span>{" "}
-            <span className="text-[#797d86]">
-              Compare raw LLM behavior against DentalFlow&apos;s deterministic pipeline and 20-message evaluation suite.
-            </span>
-          </h2>
-
-          <GuardrailsCompare />
-
-          {/* 3-Column Full-Height Hairline Metrics Strip */}
-          <div className="mt-16 grid border-y border-[#303236] md:grid-cols-3">
-            {[
-              {
-                num: "5",
-                label: "Tested Levels",
-                desc: "Router, Trust & QC, Action & Reporting, SSRF Research, and Next.js 15 Ops Console.",
-              },
-              {
-                num: "20",
-                label: "Synthetic Cases",
-                desc: "German evaluation dataset covering acute pain, applicants, spam, mixed intent, and prompt injection.",
-              },
-              {
-                num: "0",
-                label: "Auto-Sent Replies",
-                desc: "Every German reply draft is checked for invented prices or medical advice and awaits human approval.",
-              },
-            ].map((stat, idx) => (
-              <div
-                key={stat.label}
-                className={`flex flex-col justify-between py-10 md:px-8 ${
-                  idx === 0 ? "md:pl-0" : "border-t border-[#303236] md:border-l md:border-t-0 md:border-[#494b50]"
-                }`}
-              >
-                <p className="font-mono text-6xl font-medium tracking-[-0.04em] text-white tabular-nums lg:text-[80px]">
-                  {stat.num}
-                </p>
-                <div className="mt-8 space-y-1.5">
-                  <p className="text-base font-medium text-white">{stat.label}</p>
-                  <p className="text-sm leading-relaxed text-[#94979e]">{stat.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* G. Editorial Light-Mint Break 2 — 4-Column #CDDFD7 Bento Grid + API Snippet */}
+      {/* E. Editorial Light-Mint Break — 4-Column #CDDFD7 Bento Grid + API Snippet */}
       <section id="connect" className="scroll-mt-16 bg-[#E4F1EB] py-20 text-black md:py-28">
         <div className="mx-auto max-w-[1440px] px-5 md:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -466,7 +290,7 @@ export default function LandingPage() {
               <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#0d221a]">
                 Universal intake &amp; performance
               </p>
-              <h2 className="mt-3 text-[34px] font-medium leading-[1.1] tracking-[-0.04em] text-black sm:text-[48px]">
+              <h2 className="mt-3 font-title text-[34px] font-medium leading-[1.1] tracking-[-0.04em] text-black sm:text-[48px]">
                 Connect any web form in one POST.
               </h2>
             </div>
@@ -500,15 +324,26 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* H. Bottom Monolith CTA */}
-      <section className="border-t border-[#303236] bg-[#151617] py-20 md:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 md:px-8">
-          <h2 className="max-w-4xl text-[40px] font-medium leading-[1.02] tracking-[-0.04em] text-white sm:text-[56px] lg:text-[72px]">
+      {/* F. Bottom Monolith CTA with Nano Banana Isometric Backdrop */}
+      <section className="relative overflow-hidden border-t border-[#303236] bg-[#151617] py-24 md:py-32">
+        <img
+          src="/images/cta-backdrop.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right-bottom opacity-85"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#151617] via-[#151617]/70 to-transparent"
+        />
+
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 md:px-8">
+          <h2 className="max-w-4xl font-title text-[40px] font-medium leading-[1.02] tracking-[-0.04em] text-white sm:text-[56px] lg:text-[72px]">
             Inspect the live console or clone the full stack.
           </h2>
 
           <div className="mt-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <p className="max-w-xl text-xl leading-snug tracking-[-0.02em] text-[#94979e] sm:text-2xl">
+            <p className="max-w-xl text-xl leading-snug tracking-[-0.02em] text-[#afb1b6] sm:text-2xl">
               Self-host n8n in Docker, bootstrap all four Notion databases in one command, and
               launch on Netlify or locally.
             </p>
@@ -523,7 +358,7 @@ export default function LandingPage() {
               </Link>
               <Link
                 href="/setup"
-                className="t-press inline-flex h-11 items-center rounded-full border border-[#494b50] bg-white/[0.02] px-7 text-sm font-medium text-white hover:border-white/60"
+                className="t-press inline-flex h-11 items-center rounded-full border border-[#494b50] bg-black/40 px-7 text-sm font-medium text-white hover:border-white/60"
               >
                 Setup guide
               </Link>
@@ -533,7 +368,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* I. Pure-Black Footer */}
+      {/* G. Pure-Black Footer */}
       <footer className="border-t border-[#303236] bg-[#000000]">
         <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-8">
           <div className="grid gap-10 md:grid-cols-12">

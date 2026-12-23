@@ -40,13 +40,24 @@
   background-size: 48px 48px;
 }
 
+/* n8n-style dotted canvas backgrounds */
+.df-canvas-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.df-canvas-dots-light {
+  background-image: radial-gradient(rgba(13, 34, 26, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
 /* Neon-inspired dot-matrix edge texture for announcement bar */
 .df-dot-edge {
   background-image: radial-gradient(rgba(52, 213, 154, 0.42) 1px, transparent 1px);
   background-size: 6px 6px;
 }
 
-/* Marquee & SVG packet flow animations */
+/* Marquee, packet flow, and scroll-lightning animations */
 @keyframes df-marquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -59,6 +70,15 @@
 @keyframes df-dash-flow {
   from {
     stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes df-lightning-pulse {
+  from {
+    stroke-dashoffset: 56;
   }
   to {
     stroke-dashoffset: 0;
@@ -91,6 +111,11 @@
   animation: df-dash-flow 1.4s linear infinite;
 }
 
+.df-lightning-path {
+  stroke-dasharray: 10 18;
+  animation: df-lightning-pulse 0.9s linear infinite;
+}
+
 .df-pulse-dot {
   animation: df-pulse-dot 2.2s ease-in-out infinite;
 }
@@ -121,6 +146,7 @@
   }
   .df-marquee-track,
   .df-flow-line,
+  .df-lightning-path,
   .df-pulse-dot {
     animation: none !important;
   }
