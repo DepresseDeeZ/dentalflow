@@ -11,9 +11,10 @@
 @layer base {
   html {
     color-scheme: dark;
+    scroll-behavior: smooth;
   }
   body {
-    @apply bg-[#09090b] text-zinc-100 antialiased selection:bg-[#00e599]/25 selection:text-[#00e599];
+    @apply bg-[#000000] text-zinc-100 antialiased selection:bg-[#00e599]/25 selection:text-[#00e599];
   }
   html:not(.dark) {
     color-scheme: light;
@@ -39,12 +40,68 @@
   background-size: 48px 48px;
 }
 
+/* Neon-inspired dot-matrix edge texture for announcement bar */
+.df-dot-edge {
+  background-image: radial-gradient(rgba(52, 213, 154, 0.42) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Marquee & SVG packet flow animations */
+@keyframes df-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes df-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes df-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+}
+
+.df-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: df-marquee 28s linear infinite;
+}
+
+.df-marquee-wrap:hover .df-marquee-track {
+  animation-play-state: paused;
+}
+
+.df-flow-line {
+  stroke-dasharray: 6 6;
+  animation: df-dash-flow 1.4s linear infinite;
+}
+
+.df-pulse-dot {
+  animation: df-pulse-dot 2.2s ease-in-out infinite;
+}
+
 /* Transitions.dev-inspired minimalist t-* micro-interaction primitives */
 .t-press {
   transition:
     transform var(--t-dur-fast) var(--t-ease-out),
     background-color var(--t-dur-fast) var(--t-ease-out),
-    border-color var(--t-dur-fast) var(--t-ease-out);
+    border-color var(--t-dur-fast) var(--t-ease-out),
+    opacity var(--t-dur-fast) var(--t-ease-out);
 }
 .t-press:active {
   transform: scale(0.975);
@@ -55,10 +112,18 @@
 }
 
 .t-surface:hover {
-  border-color: rgba(0, 229, 153, 0.28);
+  border-color: rgba(0, 229, 153, 0.32);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .df-marquee-track,
+  .df-flow-line,
+  .df-pulse-dot {
+    animation: none !important;
+  }
   .card,
   .t-press,
   .t-row,
