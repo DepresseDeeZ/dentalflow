@@ -1,53 +1,40 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Check, Pause, Play } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ServiceIcon } from "../BrandIcons";
-import type { LevelWorkflowSpec, NodeKind, WorkflowNode } from "./workflow-graphs";
+import type { LevelWorkflowSpec, NodeKind, WorkflowEdge, WorkflowNode } from "./workflow-graphs";
 
 const KIND_ACCENT: Record<NodeKind, string> = {
   trigger: "#34d59a",
-  code: "#94b5f7",
-  gate: "#f59e0b",
-  ai: "#00e599",
+  code: "#f59e0b",
+  gate: "#22c55e",
+  ai: "#60a5fa",
   notion: "#ffffff",
-  action: "#648dff",
+  action: "#818cf8",
   error: "#f43f5e",
   cache: "#ade0eb",
 };
 
-function ConnectorArrow({ active, accent }: { active: boolean; accent: string }) {
-  return (
-    <div className="hidden shrink-0 items-center lg:flex" aria-hidden="true">
-      <svg viewBox="0 0 24 16" className="h-4 w-6">
-        <line x1="0" y1="8" x2="18" y2="8" stroke="#303236" strokeWidth="1.5" />
-        {active && (
-          <line
-            x1="0"
-            y1="8"
-            x2="18"
-            y2="8"
-            stroke={accent}
-            strokeWidth="2.2"
-            className="df-lightning-path"
-            style={{ filter: `drop-shadow(0 0 5px ${accent})` }}
-          />
-        )}
-        <path
-          d="M15 4L21 8L15 12"
-          fill="none"
-          stroke={active ? accent : "#494b50"}
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </div>
-  );
+const NODE_SIZE = 76;
+const SCALE_X = 0.86;
+const SCALE_Y = 0.88;
+const PAD_X = 48;
+const PAD_Y = 44;
+
+interface MeasuredWire {
+  key: string;
+  edge: WorkflowEdge;
+  d: string;
+  lx: number;
+  ly: number;
+  portLabel?: string;
 }
 
-function NodeCard({
+function N8nNodeTile({
   node,
+  left,
+  top,
   isHot,
   isSelected,
   isLiveStep,
@@ -55,6 +42,8 @@ function NodeCard({
   onSelect,
 }: {
   node: WorkflowNode;
+  left: number;
+  top: number;
   isHot: boolean;
   isSelected: boolean;
   isLiveStep: boolean;
@@ -62,47 +51,105 @@ function NodeCard({
   onSelect: () => void;
 }) {
   const kindColor = KIND_ACCENT[node.kind];
+  const ports = node.outputs ?? [{ id: "main" as const }];
+  const isEndStub = node.subtitle.includes("unconnected");
 
   return (
-    <button
-      type="button"
-      onMouseEnter={onSelect}
-      onFocus={onSelect}
-      onClick={onSelect}
-      className={`t-press relative flex min-h-[80px] min-w-0 flex-1 items-center gap-2.5 border px-3 py-2.5 text-left transition-colors ${
-        isSelected
-          ? "border-white bg-[#18191b]"
-          : isHot
-          ? "border-[#39a57d] bg-[#0c0d0d]"
-          : "border-[#242628] bg-[#070809] opacity-55 hover:opacity-100"
-      }`}
+    <div
+      className="absolute z-10 flex flex-col items-center"
       style={{
-        borderLeftWidth: "3px",
-        borderLeftColor: isLiveStep || isSelected ? accent : kindColor,
-        boxShadow: isLiveStep ? `0 0 20px ${accent}22` : undefined,
+        left: `${left}px`,
+        top: `${top}px`,
+        width: `${NODE_SIZE}px`,
       }}
     >
-      <span
-        className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#242628] bg-[#000000]"
-        style={{ color: kindColor }}
-      >
-        <ServiceIcon brand={node.brand} className="h-4 w-4" />
-      </span>
+      {/* Square-ish n8n Node Tile (rounded-l pill for Triggers, matching real n8n) */}
+      <div className="relative" style={{ width: `${NODE_SIZE}px`, height: `${NODE_SIZE}px` }}>
+        <button
+          type="button"
+          onMouseEnter={onSelect}
+          onFocus={onSelect}
+          onClick={onSelect}
+          className={`t-press relative flex h-full w-full items-center justify-center border-[1.75px] transition-colors ${
+            node.isTrigger ? "rounded-l-[34px] rounded-r-[12px]" : "rounded-[14px]"
+          } ${isEndStub ? "border-dashed" : ""}`}
+          style={{
+            backgroundColor: isSelected ? "#26282b" : isEndStub ? "#111214" : "#1c1d20",
+            borderColor: isLiveStep || isSelected ? accent : isHot ? "#22c55e" : "#494b50",
+            boxShadow: isLiveStep
+              ? `0 0 22px ${accent}40`
+              : isHot
+              ? "0 0 12px rgba(34,197,94,0.16)"
+              : undefined,
+            opacity: isHot || isSelected ? 1 : 0.72,
+          }}
+        >
+          <span style={{ color: isEndStub ? "#f43f5e" : kindColor }}>
+            <ServiceIcon brand={node.brand} className="h-7 w-7" />
+          </span>
 
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-[13px] font-semibold tracking-tight text-white">
-          {node.label}
-        </p>
-        <p className="mt-0.5 truncate font-mono text-[11px] text-[#94979e]">{node.subtitle}</p>
+          {/* Tiny n8n green checkmark badge on executed/hot nodes */}
+          {isHot && !isEndStub && (
+            <span
+              aria-hidden="true"
+              className="absolute bottom-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full"
+              style={{ backgroundColor: accent === "#f43f5e" ? "#f43f5e" : "#22c55e" }}
+            >
+              <Check className="h-2.5 w-2.5 stroke-[3] text-[#050607]" />
+            </span>
+          )}
+        </button>
+
+        {/* Left Input Port Dot */}
+        {!node.isTrigger && (
+          <span
+            data-in-port={node.id}
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-[6px] top-1/2 z-20 h-3 w-3 -translate-y-1/2 rounded-full border-[1.5px]"
+            style={{
+              borderColor: isHot ? accent : "#797d86",
+              backgroundColor: "#26282b",
+            }}
+          />
+        )}
+
+        {/* Right Output Port Dot(s) stacked true/false for IF nodes */}
+        {!isEndStub &&
+          ports.map((port, idx) => {
+            const topPct = ports.length === 1 ? "50%" : idx === 0 ? "34%" : "66%";
+            const dotColor =
+              port.id === "error"
+                ? "#f43f5e"
+                : port.id === "false"
+                ? "#94979e"
+                : isHot
+                ? accent
+                : "#797d86";
+
+            return (
+              <span
+                key={port.id}
+                data-out-port={`${node.id}:${port.id}`}
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-[6px] z-20 h-3 w-3 -translate-y-1/2 rounded-full border-[1.5px]"
+                style={{
+                  top: topPct,
+                  borderColor: dotColor,
+                  backgroundColor: "#26282b",
+                }}
+              />
+            );
+          })}
       </div>
 
-      {isLiveStep && (
-        <span
-          className="h-2 w-2 shrink-0 rounded-full df-pulse-dot"
-          style={{ backgroundColor: accent }}
-        />
-      )}
-    </button>
+      {/* Node Label Directly Beneath Tile (exact n8n style) */}
+      <p
+        className="mt-2 w-[144px] text-center text-[11.5px] font-medium leading-tight"
+        style={{ color: isHot || isSelected ? "#f5f7f6" : "#94979e" }}
+      >
+        {node.label}
+      </p>
+    </div>
   );
 }
 
@@ -113,10 +160,12 @@ export function N8nInteractiveCanvas({
   spec: LevelWorkflowSpec;
   theme?: "dark" | "mint";
 }) {
+  const canvasRef = useRef<HTMLDivElement>(null);
   const [scenarioId, setScenarioId] = useState<string>(spec.scenarios[0].id);
   const [activeNodeId, setActiveNodeId] = useState<string>(spec.defaultNodeId);
   const [stepIdx, setStepIdx] = useState<number>(0);
   const [playing, setPlaying] = useState<boolean>(true);
+  const [wires, setWires] = useState<MeasuredWire[]>([]);
   const [spot, setSpot] = useState<{ x: number; y: number; inside: boolean }>({
     x: 0,
     y: 0,
@@ -130,7 +179,37 @@ export function N8nInteractiveCanvas({
     [spec.scenarios, scenarioId]
   );
 
-  // Auto-advance live signal across the scenario steps
+  // Normalize exact n8n JSON [x, y] positions to canvas coordinates
+  const layout = useMemo(() => {
+    const xs = spec.nodes.map((n) => n.x);
+    const ys = spec.nodes.map((n) => n.y);
+    const minX = Math.min(...xs);
+    const maxX = Math.max(...xs);
+    const minY = Math.min(...ys);
+    const maxY = Math.max(...ys);
+
+    const posMap = new Map<string, { left: number; top: number }>();
+    for (const n of spec.nodes) {
+      posMap.set(n.id, {
+        left: PAD_X + (n.x - minX) * SCALE_X,
+        top: PAD_Y + (n.y - minY) * SCALE_Y,
+      });
+    }
+
+    const groupPos = (spec.groupLabels ?? []).map((g) => ({
+      text: g.text,
+      left: PAD_X + (g.x - minX) * SCALE_X,
+      top: PAD_Y + (g.y - minY) * SCALE_Y,
+    }));
+
+    return {
+      posMap,
+      groupPos,
+      width: Math.max(920, PAD_X * 2 + (maxX - minX) * SCALE_X + NODE_SIZE + 48),
+      height: Math.max(300, PAD_Y * 2 + (maxY - minY) * SCALE_Y + NODE_SIZE + 48),
+    };
+  }, [spec.nodes, spec.groupLabels]);
+
   useEffect(() => {
     if (!playing) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -141,15 +220,85 @@ export function N8nInteractiveCanvas({
     return () => window.clearInterval(timer);
   }, [playing, scenario]);
 
-  const liveStep = scenario.steps[stepIdx] ?? scenario.steps[0];
-  const mainNodes = useMemo(() => spec.nodes.filter((n) => n.row === "main"), [spec.nodes]);
-  const branchNodes = useMemo(() => spec.nodes.filter((n) => n.row === "branch"), [spec.nodes]);
+  // Measure real DOM port dot centers and build exact n8n cubic Bezier / wrap-back wires
+  useEffect(() => {
+    const container = canvasRef.current;
+    if (!container) return;
 
+    const nodeById = new Map(spec.nodes.map((n) => [n.id, n]));
+
+    const measure = () => {
+      const cRect = container.getBoundingClientRect();
+      const nextWires: MeasuredWire[] = [];
+
+      for (const edge of spec.edges) {
+        const outEl = container.querySelector<HTMLElement>(
+          `[data-out-port="${edge.from}:${edge.fromPort}"]`
+        );
+        const inEl = container.querySelector<HTMLElement>(`[data-in-port="${edge.to}"]`);
+        if (!outEl || !inEl) continue;
+
+        const oRect = outEl.getBoundingClientRect();
+        const iRect = inEl.getBoundingClientRect();
+
+        const sx = oRect.left - cRect.left + oRect.width / 2;
+        const sy = oRect.top - cRect.top + oRect.height / 2;
+        const tx = iRect.left - cRect.left + iRect.width / 2;
+        const ty = iRect.top - cRect.top + iRect.height / 2;
+
+        const srcNode = nodeById.get(edge.from);
+        const portObj = srcNode?.outputs?.find((p) => p.id === edge.fromPort);
+
+        let d: string;
+        let lx: number;
+        let ly: number;
+
+        if (tx <= sx + 12) {
+          // Real n8n wrap-back wire (e.g. L3 Get All Inquiries [380,220] -> Get All Errors [380,400])
+          const midY = (sy + ty) / 2;
+          const outPad = 36;
+          d =
+            `M ${sx} ${sy} ` +
+            `C ${sx + outPad} ${sy}, ${sx + outPad} ${midY}, ${sx - 12} ${midY} ` +
+            `L ${tx + 12} ${midY} ` +
+            `C ${tx - outPad} ${midY}, ${tx - outPad} ${ty}, ${tx} ${ty}`;
+          lx = (sx + tx) / 2;
+          ly = midY;
+        } else {
+          const dx = Math.max(36, (tx - sx) * 0.48);
+          d = `M ${sx} ${sy} C ${sx + dx} ${sy}, ${tx - dx} ${ty}, ${tx} ${ty}`;
+          lx = sx + 22;
+          ly = sy + (ty - sy) * 0.14;
+        }
+
+        nextWires.push({
+          key: `${edge.from}:${edge.fromPort}->${edge.to}`,
+          edge,
+          d,
+          lx,
+          ly,
+          portLabel: portObj?.label,
+        });
+      }
+
+      setWires(nextWires);
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(container);
+    window.addEventListener("resize", measure, { passive: true });
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [spec.edges, spec.nodes, layout]);
+
+  const liveStep = scenario.steps[stepIdx] ?? scenario.steps[0];
   const activeNode = useMemo(
     () => spec.nodes.find((n) => n.id === activeNodeId) ?? spec.nodes[0],
     [spec.nodes, activeNodeId]
   );
-
   const hotSet = useMemo(() => new Set(scenario.focusNodeIds), [scenario.focusNodeIds]);
 
   function selectNode(id: string) {
@@ -224,14 +373,14 @@ export function N8nInteractiveCanvas({
         </div>
       </div>
 
-      {/* Full-Width Crisp HTML/CSS n8n Node Flow Canvas */}
+      {/* Authentic n8n Dotted Canvas with Real Exported [x, y] Coordinates */}
       <div
         onPointerMove={handlePointerMove}
         onPointerLeave={() => setSpot((p) => ({ ...p, inside: false }))}
-        className={`relative overflow-x-auto border p-5 md:p-7 ${
+        className={`relative overflow-x-auto border ${
           isMint
-            ? "border-[#797d86]/50 bg-[#0d221a] df-canvas-dots"
-            : "border-[#242628] bg-[#000000] df-canvas-dots"
+            ? "border-[#797d86]/50 bg-[#141517] df-canvas-dots"
+            : "border-[#242628] bg-[#141517] df-canvas-dots"
         }`}
       >
         <div
@@ -239,71 +388,128 @@ export function N8nInteractiveCanvas({
           className="pointer-events-none absolute inset-0 transition-opacity duration-200"
           style={{
             opacity: spot.inside ? 1 : 0,
-            background: `radial-gradient(320px circle at ${spot.x}px ${spot.y}px, rgba(0, 229, 153, 0.14), transparent 70%)`,
+            background: `radial-gradient(320px circle at ${spot.x}px ${spot.y}px, rgba(0, 229, 153, 0.12), transparent 70%)`,
           }}
         />
 
-        <div className="relative z-10 space-y-5">
-          {/* Primary Row */}
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-0">
-            {mainNodes.map((node, i) => {
-              const next = mainNodes[i + 1];
-              const edgeActive = next ? hotSet.has(node.id) && hotSet.has(next.id) : false;
+        <div
+          ref={canvasRef}
+          className="relative z-10"
+          style={{
+            width: `${layout.width}px`,
+            height: `${layout.height}px`,
+          }}
+        >
+          {/* Optional sub-workflow label (e.g. Error Handler / ClickUp Template) */}
+          {layout.groupPos.map((g) => (
+            <div
+              key={g.text}
+              className="absolute border-t border-dashed border-[#303236] pt-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#797d86]"
+              style={{
+                left: `${g.left}px`,
+                top: `${g.top}px`,
+                width: `${Math.max(420, layout.width - g.left - PAD_X)}px`,
+              }}
+            >
+              {g.text}
+            </div>
+          ))}
+
+          {/* SVG Bezier Wires Overlay measured from real n8n port dot centers */}
+          <svg
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-visible"
+            viewBox={`0 0 ${layout.width} ${layout.height}`}
+          >
+            {wires.map(({ key, edge, d, lx, ly, portLabel }) => {
+              const isActive = hotSet.has(edge.from) && hotSet.has(edge.to);
+              const activeStroke =
+                edge.fromPort === "false" && scenario.accent === "#f43f5e"
+                  ? "#f43f5e"
+                  : scenario.accent;
+
               return (
-                <div key={node.id} className="flex flex-1 items-center">
-                  <NodeCard
-                    node={node}
-                    isHot={hotSet.has(node.id)}
-                    isSelected={activeNode.id === node.id}
-                    isLiveStep={liveStep?.nodeId === node.id}
-                    accent={scenario.accent}
-                    onSelect={() => selectNode(node.id)}
+                <g key={key}>
+                  {/* Structural n8n wire (always visible) */}
+                  <path
+                    d={d}
+                    fill="none"
+                    stroke={edge.fromPort === "false" ? "#4b4d52" : "#5a5d64"}
+                    strokeWidth="2"
+                    strokeDasharray={edge.dashed ? "5 4" : undefined}
                   />
-                  {next && <ConnectorArrow active={edgeActive} accent={scenario.accent} />}
-                </div>
+
+                  {/* Active glowing signal wire */}
+                  {isActive && (
+                    <>
+                      <path
+                        d={d}
+                        fill="none"
+                        stroke={activeStroke}
+                        strokeWidth="2.4"
+                        strokeDasharray={edge.dashed ? "6 4" : undefined}
+                        style={{ filter: `drop-shadow(0 0 5px ${activeStroke}88)` }}
+                      />
+                      <path
+                        d={d}
+                        fill="none"
+                        stroke="#e4f1eb"
+                        strokeWidth="1.8"
+                        className="df-lightning-path"
+                      />
+                    </>
+                  )}
+
+                  {/* Tiny n8n true / false label directly on the wire */}
+                  {portLabel && (
+                    <g>
+                      <rect
+                        x={lx - 18}
+                        y={ly - 8}
+                        width={36}
+                        height={15}
+                        rx={3}
+                        fill="#141517"
+                      />
+                      <text
+                        x={lx}
+                        y={ly + 3}
+                        textAnchor="middle"
+                        fill={
+                          isActive
+                            ? activeStroke
+                            : edge.fromPort === "false"
+                            ? "#797d86"
+                            : "#94979e"
+                        }
+                        fontSize="10"
+                        fontFamily="var(--font-mono), monospace"
+                      >
+                        {portLabel}
+                      </text>
+                    </g>
+                  )}
+                </g>
               );
             })}
-          </div>
+          </svg>
 
-          {/* Branch / Error / Secondary Track */}
-          {branchNodes.length > 0 && (
-            <div className="border-t border-[#18191b] pt-5">
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-[#797d86]">
-                Branch &amp; Error Handling Paths
-              </p>
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-0">
-                {branchNodes.map((node, i) => {
-                  const next = branchNodes[i + 1];
-                  const sameChain =
-                    next &&
-                    node.sourceFile === next.sourceFile &&
-                    hotSet.has(node.id) &&
-                    hotSet.has(next.id);
-                  return (
-                    <div key={node.id} className="flex items-center lg:max-w-[260px] lg:flex-1">
-                      <NodeCard
-                        node={node}
-                        isHot={hotSet.has(node.id)}
-                        isSelected={activeNode.id === node.id}
-                        isLiveStep={liveStep?.nodeId === node.id}
-                        accent={scenario.accent}
-                        onSelect={() => selectNode(node.id)}
-                      />
-                      {next && (
-                        <div className="hidden lg:flex items-center">
-                          {sameChain ? (
-                            <ConnectorArrow active={true} accent={scenario.accent} />
-                          ) : (
-                            <div className="w-6" />
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          {spec.nodes.map((node) => {
+            const p = layout.posMap.get(node.id) ?? { left: PAD_X, top: PAD_Y };
+            return (
+              <N8nNodeTile
+                key={node.id}
+                node={node}
+                left={p.left}
+                top={p.top}
+                isHot={hotSet.has(node.id)}
+                isSelected={activeNode.id === node.id}
+                isLiveStep={liveStep?.nodeId === node.id}
+                accent={scenario.accent}
+                onSelect={() => selectNode(node.id)}
+              />
+            );
+          })}
         </div>
       </div>
 
@@ -318,8 +524,7 @@ export function N8nInteractiveCanvas({
             </span>
           </div>
 
-          <div className="p-5 space-y-4">
-            {/* Incoming Email/Payload Card */}
+          <div className="space-y-4 p-5">
             <div className="border border-[#242628] bg-[#0c0d0d] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-mono text-white">{scenario.incomingSender}</span>
@@ -332,7 +537,6 @@ export function N8nInteractiveCanvas({
               </p>
             </div>
 
-            {/* Animated Step-by-Step Timeline */}
             <div className="space-y-2">
               {scenario.steps.map((step, idx) => {
                 const current = idx === stepIdx;
@@ -351,7 +555,7 @@ export function N8nInteractiveCanvas({
                         : "border-[#18191b] bg-[#000000] opacity-55"
                     }`}
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span
                         className="flex h-6 w-6 shrink-0 items-center justify-center border border-[#242628] bg-[#000000]"
                         style={{ color: current ? scenario.accent : "#afb1b6" }}
