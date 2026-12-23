@@ -79,6 +79,8 @@ If you prefer creating the tables in Notion's UI:
 
 Every JSON file in `workflows/` is sanitized of credentials. For each workflow, go to **Workflows → Create workflow → `•••` → Import JSON**, dismiss any AI import prompt, wire your credentials, and save (`Ctrl+S`).
 
+> **Important (Gemini model selector):** Because account-bound model list selections are cleared in sanitized exports, every Gemini node ships with `"modelId": { "mode": "list", "value": "" }`. After attaching your `DentalFlow Gemini` credential, open each Gemini node and pick your available model (for example `Gemini 3.6 Flash`) before running.
+
 | File | Workflow Name | Wiring Required |
 | :--- | :--- | :--- |
 | `workflows/level-2/dentalflow-error-handler.json` | `DentalFlow - Error Handler` | Notion: `Error Log` (`Workflow`, `Step`, `Inquiry`, `Execution ID`, Title `Error`). **Publish** this workflow so other workflows can select it. |

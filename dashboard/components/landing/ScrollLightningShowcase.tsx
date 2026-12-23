@@ -156,8 +156,8 @@ export function ScrollLightningShowcase() {
           <h2 className="mt-8 font-title text-[30px] font-medium leading-[1.12] tracking-[-0.04em] sm:text-[42px] lg:text-[48px] md:indent-24">
             <span className="text-white">Real counts every Monday at 08:00.</span>{" "}
             <span className="text-[#797d86]">
-              Sequential Notion reads compute exact totals and EN/DE commentary, while ClickUp
-              escalations ignore job applicants.
+              Sequential Notion reads compute exact totals and EN/DE commentary, while the
+              optional ClickUp escalation template excludes job applicants.
             </span>
           </h2>
           <N8nInteractiveCanvas spec={LEVEL_3_SPEC} theme="dark" />

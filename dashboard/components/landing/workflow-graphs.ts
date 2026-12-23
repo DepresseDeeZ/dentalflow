@@ -576,12 +576,13 @@ export const LEVEL_3_SPEC: LevelWorkflowSpec = {
     },
     {
       id: "clickup",
-      label: "ClickUp urgent escalation",
+      label: "ClickUp escalation (template)",
       focusNodeIds: ["l3-cu-trig", "l3-cu-if", "l3-cu-task"],
       accent: "#648dff",
       incomingTitle: "High-urgency customer check",
       incomingSender: "Execute Workflow Trigger",
-      incomingBody: "Only type=customer and urgency=high triggers a ClickUp task; applicants are excluded.",
+      incomingBody:
+        "Optional template routes only type=customer and urgency=high to a ClickUp task; applicants are excluded.",
       steps: [
         { nodeId: "l3-cu-trig", brand: "n8n", status: "TRIGGERED", detail: "Execute Workflow Trigger" },
         { nodeId: "l3-cu-if", brand: "gate", status: "TRUE", detail: "High-Urgency Customer Only?" },

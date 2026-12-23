@@ -17,6 +17,14 @@ DentalFlow automatisiert zentrale Abläufe einer fiktiven deutschen Zahnarztprax
 | **4** | **Research** (SSRF-sichere Website-Recherche, quellenbasierte Ergebnisse) | ✅ Fertig |
 | **5** | **Dashboard** (Next.js 15 + TypeScript Console, Landing Page, `/setup`, `/api/intake`) | ✅ Fertig |
 
+## Demo-Video (45s)
+
+[![DentalFlow Demo-Video ansehen](docs/media/dentalflow-demo-poster.jpg)](docs/media/DentalFlow_Demo.mp4)
+
+**[DentalFlow_Demo.mp4 ansehen / herunterladen](docs/media/DentalFlow_Demo.mp4)** (`1080p`, `45s`, `100 % synthetische Demodaten`).
+
+---
+
 ## Schnellstart (5 Minuten)
 
 ```powershell
@@ -40,7 +48,7 @@ npm run start
 
 > Ohne `dashboard/.env.local` startet das Dashboard direkt mit explizit gekennzeichneten **Demo-Daten**.
 
-Importiere anschließend die bereinigten Workflow-JSON-Dateien aus `workflows/` in n8n (`••• → Import JSON`), verknüpfe `DentalFlow Notion` und `DentalFlow Gemini` (`Gemini 3.6 Flash`), veröffentliche `DentalFlow - Error Handler` und hinterlege ihn in den Workflow-Einstellungen. Eine ausführliche Schritt-für-Schritt-Anleitung findest du in [docs/setup.md](docs/setup.md) sowie direkt in der Web-App unter **`http://localhost:3000/setup`**.
+Importiere anschließend die bereinigten Workflow-JSON-Dateien aus `workflows/` in n8n (`••• → Import JSON`), verknüpfe `DentalFlow Notion` und `DentalFlow Gemini`, **wähle in jedem Gemini-Node dein Modell aus** (in den bereinigten Exports ist `modelId.value` absichtlich leer `""`), veröffentliche `DentalFlow - Error Handler` und hinterlege ihn in den Workflow-Einstellungen. Eine ausführliche Schritt-für-Schritt-Anleitung findest du in [docs/setup.md](docs/setup.md) sowie direkt in der Web-App unter **`http://localhost:3000/setup`**.
 
 ## Beliebige Web-Formulare anbinden (`POST /api/intake`)
 
@@ -63,7 +71,6 @@ Funktioniert mit OnePage, Webflow, Tally, WordPress, React und eigenen HTML-Form
 - [Architektur (EN)](docs/architecture.md) — Systemdiagramm, 5 Level, Notion-Schemas, Sicherheits- & Performance-Konzept
 - [Testing & Verifikation (EN)](docs/testing.md) — 20-Nachrichten-Testsuite, Idempotenz, SSRF-Test & API-Checks
 - [Security Review (EN)](docs/security-review.md) — OWASP API / LLM01 / Secrets-Prüfung und offene Härtungspunkte für Produktion
-- [Interview-Leitfaden (EN)](docs/interview-guide.md) — Architekturentscheidungen, Debugging-Notizen & 2-Minuten-Demo-Skript
 
 ## Projektstruktur
 

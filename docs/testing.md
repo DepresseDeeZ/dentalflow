@@ -8,14 +8,16 @@ All test data is **100% synthetic**. Never submit real patient or applicant pers
 python scripts/evaluate-results.py --check-dataset
 ```
 
-Expected output:
-- Total messages: `20`
-- Invalid (pre-LLM): `2` (`DF-17` bad email, `DF-18` too short)
-- Duplicates (dedupe): `1` (`DF-20` duplicate of `DF-03`)
-- Classifiable: `17` (`customer: 7`, `applicant: 3`, `spam: 5`, `other: 2`)
-- Expected manual review: `3` (`DF-12` vague, `DF-13` mixed intent, `DF-16` prompt injection)
+```text
+Dataset Integrity: OK
+  Total messages:        20
+  Invalid (pre-LLM):     2   (DF-17 bad email, DF-18 too short)
+  Duplicates (dedupe):   1   (DF-20 duplicate of DF-03)
+  Classifiable:          17  {'customer': 7, 'applicant': 3, 'spam': 5, 'other': 2}
+  Expected manual rev.:  3   (DF-12 vague, DF-13 mixed intent, DF-16 prompt injection)
+```
 
-After running the 20 messages through n8n and saving results to `test-data/actual-results.json`, compute accuracy, confusion matrix, manual reviews, duplicates prevented, and errors:
+> **Note on live LLM metrics:** Dataset integrity above was verified via `scripts/evaluate-results.py --check-dataset`. Live Gemini classification accuracy is intentionally **not** hardcoded or fabricated in this repo; run the 20 synthetic messages through your own connected n8n instance and save the outputs to `test-data/actual-results.json` to generate real accuracy and confusion-matrix numbers:
 
 ```bash
 python scripts/evaluate-results.py --actual test-data/actual-results.json

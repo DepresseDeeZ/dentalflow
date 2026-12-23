@@ -16,10 +16,13 @@ Live web app: **[https://dentalflow.umangraval.me](https://dentalflow.umangraval
 
 ---
 
-## Demo Video
-https://github.com/user-attachments/assets/5f613b55-27d7-4da7-be62-aaad4bfb58c1
+## Demo Video (45s)
 
+[![Watch the DentalFlow 45s demo video](docs/media/dentalflow-demo-poster.jpg)](docs/media/DentalFlow_Demo.mp4)
 
+**[Watch / Download `DentalFlow_Demo.mp4`](docs/media/DentalFlow_Demo.mp4)** (`1080p`, `45s`, `100% synthetic demo data`).
+
+---
 ## Product Preview
 
 ![DentalFlow landing page with n8n workflow guardrails](docs/screenshots/landing-hero.png)
@@ -134,7 +137,7 @@ npm run start
 
 > Without `dashboard/.env.local`, the web app still runs cleanly using explicitly labelled **Demo Fixtures**.
 
-After starting n8n, import the sanitized JSON files from `workflows/level-1` through `workflows/level-4` (`... -> Import JSON`), attach your local `DentalFlow Notion` and `DentalFlow Gemini` credentials, publish `DentalFlow - Error Handler`, and link it under Workflow Settings. Full walkthroughs live in [docs/setup.md](docs/setup.md) and inside the app at **`/setup`**.
+After starting n8n, import the sanitized JSON files from `workflows/level-1` through `workflows/level-4` (`... -> Import JSON`), attach your local `DentalFlow Notion` and `DentalFlow Gemini` credentials, **select your Gemini model on each Gemini node** (sanitized exports clear `modelId.value` to `""`), publish `DentalFlow - Error Handler`, and link it under Workflow Settings. Full walkthroughs live in [docs/setup.md](docs/setup.md) and inside the app at **`/setup`**.
 
 ---
 
@@ -172,7 +175,6 @@ Works with OnePage, Webflow, Tally, WordPress, static HTML, and React forms. Set
 - [Architecture](docs/architecture.md): system design, 5-level flow, Notion schemas, performance and security model
 - [Testing & Verification](docs/testing.md): 20-message German eval suite, idempotency, SSRF negative test, API checks
 - [Security Review](docs/security-review.md): OWASP API/LLM01/Secrets review and production hardening items
-- [Interview Guide](docs/interview-guide.md): design trade-offs, debugging notes, and 2-minute demo script
 
 ---
 
@@ -180,14 +182,14 @@ Works with OnePage, Webflow, Tally, WordPress, static HTML, and React forms. Set
 
 ```text
 dentalflow/
-├── docker-compose.yml       # Local n8n bound to 127.0.0.1:5678
-├── netlify.toml             # Netlify monorepo build configuration
-├── .env.example             # Root environment variable template
-├── workflows/level-1..4/    # Sanitized n8n workflow JSONs (zero secrets)
-├── test-data/               # 20 synthetic German inquiries + expected labels
-├── scripts/                 # setup_notion.py & evaluate-results.py (stdlib only)
-├── docs/                    # Guides and docs/screenshots/ (sanitized PNGs)
-└── dashboard/               # Next.js 15 landing page, /setup guide, ops console, /api/intake
+â”œâ”€â”€ docker-compose.yml       # Local n8n bound to 127.0.0.1:5678
+â”œâ”€â”€ netlify.toml             # Netlify monorepo build configuration
+â”œâ”€â”€ .env.example             # Root environment variable template
+â”œâ”€â”€ workflows/level-1..4/    # Sanitized n8n workflow JSONs (zero secrets)
+â”œâ”€â”€ test-data/               # 20 synthetic German inquiries + expected labels
+â”œâ”€â”€ scripts/                 # setup_notion.py & evaluate-results.py (stdlib only)
+â”œâ”€â”€ docs/                    # Guides and docs/screenshots/ (sanitized PNGs)
+â””â”€â”€ dashboard/               # Next.js 15 landing page, /setup guide, ops console, /api/intake
 ```
 
 ---
