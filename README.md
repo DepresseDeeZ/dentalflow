@@ -17,7 +17,12 @@ Live web app: **[https://dentalflow.umangraval.me](https://dentalflow.umangraval
 ---
 
 ## Demo Video
-https://github.com/user-attachments/assets/4eb0d96a-47ed-4a4a-a65a-cff366351ccd
+![DentalFlow Demo Video](https://github.com/user-attachments/assets/5f613b55-27d7-4da7-be62-aaad4bfb58c1
+)
+
+
+
+
 
 
 
