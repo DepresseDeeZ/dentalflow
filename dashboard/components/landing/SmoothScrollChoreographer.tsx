@@ -14,7 +14,8 @@ export function SmoothScrollChoreographer() {
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 0.6,
+      wheelMultiplier: 1.35,
       smoothWheel: true,
     });
 
@@ -29,24 +30,24 @@ export function SmoothScrollChoreographer() {
 
     const ctx = gsap.context(() => {
       gsap.from(".gsap-hero", {
-        y: 20,
+        y: 16,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.07,
+        duration: 0.42,
+        stagger: 0.04,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
 
       gsap.utils.toArray<HTMLElement>("[data-gsap-reveal]").forEach((el) => {
         gsap.from(el, {
-          y: 26,
+          y: 18,
           opacity: 0,
-          duration: 0.7,
+          duration: 0.42,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: el,
-            start: "top 86%",
+            start: "top 92%",
             once: true,
           },
         });
@@ -63,7 +64,7 @@ export function SmoothScrollChoreographer() {
               trigger: el.parentElement ?? el,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.8,
+              scrub: 0.35,
             },
           }
         );
