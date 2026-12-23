@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Activity,
   BarChart3,
+  BookOpen,
   CheckSquare,
   Globe,
   Home,
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { href: "/automations", label: "Automation Centre", icon: Activity },
   { href: "/research", label: "Research Centre", icon: Globe },
   { href: "/reports", label: "Reports", icon: BarChart3 },
+  { href: "/setup", label: "Setup Guide", icon: BookOpen },
 ];
 
 export function Sidebar() {

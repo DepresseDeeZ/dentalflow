@@ -84,6 +84,9 @@ export default function LandingPage() {
             <a href="#intake" className="transition-colors hover:text-zinc-100">
               Intake API
             </a>
+            <Link href="/setup" className="transition-colors hover:text-zinc-100">
+              Setup Guide
+            </Link>
             <Link href="/reports" className="transition-colors hover:text-zinc-100">
               Reports
             </Link>
@@ -198,6 +201,13 @@ export default function LandingPage() {
               return early via <code className="font-mono text-zinc-200">dedupeKey</code>, and
               API keys stay on the server.
             </p>
+            <Link
+              href="/setup"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#00e599] hover:underline"
+            >
+              Read full Docker, Notion &amp; form setup guide
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <div className="lg:col-span-7">
@@ -228,6 +238,9 @@ export default function LandingPage() {
             </Link>
             <Link href="/research" className="hover:text-zinc-200">
               Research
+            </Link>
+            <Link href="/setup" className="hover:text-zinc-200">
+              Setup Guide
             </Link>
           </div>
         </div>
