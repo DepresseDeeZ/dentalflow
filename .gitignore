@@ -1,0 +1,27 @@
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+
+# n8n local data & exports with potential credentials
+n8n_data/
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / Next.js (Level 5)
+node_modules/
+dashboard/.next/
+dashboard/out/
+dashboard/build/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
