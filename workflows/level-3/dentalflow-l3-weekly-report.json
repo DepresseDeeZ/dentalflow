@@ -1,0 +1,161 @@
+{
+  "name": "DentalFlow - L3 Weekly Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [1],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "df-l3-schedule",
+      "name": "Every Monday 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [160, 300]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "df-l3-get-inquiries",
+      "name": "Get All Inquiries",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [380, 220],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "df-l3-get-errors",
+      "name": "Get All Errors",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [380, 400],
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "const inquiries = $('Get All Inquiries').all().map(i => i.json).filter(r => r && r.id);\nconst errors = $('Get All Errors').all().map(i => i.json).filter(r => r && r.id);\n\nfunction getSelect(row, key) {\n  return String(row[`property_${key}`] ?? row[key] ?? '').toLowerCase().trim();\n}\n\nlet customers = 0, applicants = 0, spam = 0, other = 0, high_priority = 0, needs_review = 0, approved = 0;\nfor (const r of inquiries) {\n  const t = getSelect(r, 'type');\n  const u = getSelect(r, 'urgency');\n  const s = getSelect(r, 'status');\n  if (t === 'customer') customers++;\n  else if (t === 'applicant') applicants++;\n  else if (t === 'spam') spam++;\n  else other++;\n  if (u === 'high') high_priority++;\n  if (s === 'needs review') needs_review++;\n  if (s === 'approved') approved++;\n}\n\nconst now = new Date();\nconst jan1 = new Date(Date.UTC(now.getUTCFullYear(), 0, 1));\nconst weekNum = Math.ceil((((now - jan1) / 86400000) + jan1.getUTCDay() + 1) / 7);\nconst weekLabel = `${now.getUTCFullYear()}-W${String(weekNum).padStart(2, '0')}`;\n\nreturn [{\n  json: {\n    week: weekLabel,\n    total: inquiries.length,\n    customers,\n    applicants,\n    spam,\n    other,\n    high_priority,\n    needs_review,\n    approved,\n    errors: errors.length\n  }\n}];"
+      },
+      "id": "df-l3-aggregate",
+      "name": "Compute Real Metrics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [640, 300]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Write a concise, factual weekly operations commentary in BOTH English and German strictly using the exact numbers below. Do NOT invent any trends, percentages, or statistics not present in the input.\n\nFormat:\nEN: <2 short sentences>\nDE: <2 short sentences>\n\nMetrics for {{ $json.week }}:\n- Total inquiries: {{ $json.total }}\n- Customers: {{ $json.customers }}\n- Applicants: {{ $json.applicants }}\n- Spam: {{ $json.spam }}\n- Other: {{ $json.other }}\n- High priority: {{ $json.high_priority }}\n- Needs review: {{ $json.needs_review }}\n- Approved: {{ $json.approved }}\n- Errors logged: {{ $json.errors }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "df-l3-gemini-summary",
+      "name": "Write EN/DE Commentary (Gemini)",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [860, 300],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "jsCode": "const m = $('Compute Real Metrics').first().json;\nconst raw = $input.first().json;\nconst commentary = String(raw?.content?.parts?.[0]?.text ?? raw?.text ?? raw?.output ?? '').trim().slice(0, 1900);\n\nreturn [{ json: { ...m, commentary } }];"
+      },
+      "id": "df-l3-merge",
+      "name": "Prepare Report Row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1080, 300]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "title": "={{ $json.week }}",
+        "options": {}
+      },
+      "id": "df-l3-save-report",
+      "name": "Save to Weekly Reports",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [1300, 300],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Every Monday 08:00": {
+      "main": [
+        [
+          { "node": "Get All Inquiries", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Get All Inquiries": {
+      "main": [[{ "node": "Get All Errors", "type": "main", "index": 0 }]]
+    },
+    "Get All Errors": {
+      "main": [[{ "node": "Compute Real Metrics", "type": "main", "index": 0 }]]
+    },
+    "Compute Real Metrics": {
+      "main": [[{ "node": "Write EN/DE Commentary (Gemini)", "type": "main", "index": 0 }]]
+    },
+    "Write EN/DE Commentary (Gemini)": {
+      "main": [[{ "node": "Prepare Report Row", "type": "main", "index": 0 }]]
+    },
+    "Prepare Report Row": {
+      "main": [[{ "node": "Save to Weekly Reports", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

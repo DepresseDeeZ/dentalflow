@@ -1,0 +1,84 @@
+{
+  "name": "DentalFlow - L3 ClickUp Escalation (Template)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "df-l3-cu-trigger",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [160, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-is-customer",
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "customer",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-is-high",
+              "leftValue": "={{ $json.urgency }}",
+              "rightValue": "high",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "df-l3-cu-filter",
+      "name": "High-Urgency Customer Only?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [400, 300]
+    },
+    {
+      "parameters": {
+        "name": "=[URGENT] {{ $json.name }} — {{ $json.dedupe_key }}",
+        "additionalFields": {
+          "content": "=Summary: {{ $json.summary }}\nUrgency: {{ $json.urgency }}\nInquiry ID / Dedupe key: {{ $json.dedupe_key }}\nNotion Link: {{ $json.notion_url || 'See DentalFlow Inquiries DB' }}\n\nNOTE: Human review required before sending any reply. Never auto-rank or reject applicants.",
+          "priority": 1
+        }
+      },
+      "id": "df-l3-cu-create",
+      "name": "Create ClickUp Task",
+      "type": "n8n-nodes-base.clickUp",
+      "typeVersion": 1,
+      "position": [660, 260],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [[{ "node": "High-Urgency Customer Only?", "type": "main", "index": 0 }]]
+    },
+    "High-Urgency Customer Only?": {
+      "main": [
+        [{ "node": "Create ClickUp Task", "type": "main", "index": 0 }],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

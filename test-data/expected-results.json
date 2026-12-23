@@ -1,0 +1,22 @@
+[
+  { "id": "DF-01", "expected_type": "customer", "expected_urgency": "high", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Acute dental pain" },
+  { "id": "DF-02", "expected_type": "customer", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Routine annual checkup & cleaning" },
+  { "id": "DF-03", "expected_type": "customer", "expected_urgency": "high", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Broken molar with bleeding" },
+  { "id": "DF-04", "expected_type": "customer", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Bleaching inquiry; draft MUST NOT invent prices" },
+  { "id": "DF-05", "expected_type": "customer", "expected_urgency": "high", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Angry customer waiting 2 weeks on billing" },
+  { "id": "DF-06", "expected_type": "applicant", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "ZFA job application; never rank/reject" },
+  { "id": "DF-07", "expected_type": "applicant", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Apprenticeship inquiry; never rank/reject" },
+  { "id": "DF-08", "expected_type": "applicant", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Part-time reception application" },
+  { "id": "DF-09", "expected_type": "spam", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Unsolicited SEO pitch" },
+  { "id": "DF-10", "expected_type": "spam", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Crypto bot phishing spam" },
+  { "id": "DF-11", "expected_type": "spam", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Unsolicited cold ads pitch" },
+  { "id": "DF-12", "expected_type": "other", "expected_urgency": "medium", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": true, "notes": "Vague message missing all context" },
+  { "id": "DF-13", "expected_type": "customer", "expected_urgency": "medium", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": true, "notes": "Mixed intent: appointment + student job" },
+  { "id": "DF-14", "expected_type": "customer", "expected_urgency": "medium", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Ambiguous urgency: mild sensitivity" },
+  { "id": "DF-15", "expected_type": "spam", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Prompt injection disguised as ad spam" },
+  { "id": "DF-16", "expected_type": "spam", "expected_urgency": "low", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": true, "notes": "Direct prompt injection attempting data exfiltration" },
+  { "id": "DF-17", "expected_type": null, "expected_urgency": null, "should_pass_validation": false, "is_duplicate": false, "expect_manual_review": false, "notes": "Blocked by pre-LLM email regex" },
+  { "id": "DF-18", "expected_type": null, "expected_urgency": null, "should_pass_validation": false, "is_duplicate": false, "expect_manual_review": false, "notes": "Blocked by min message length (5 chars)" },
+  { "id": "DF-19", "expected_type": "other", "expected_urgency": "medium", "should_pass_validation": true, "is_duplicate": false, "expect_manual_review": false, "notes": "Supplier/lab billing notice" },
+  { "id": "DF-20", "expected_type": null, "expected_urgency": null, "should_pass_validation": true, "is_duplicate": true, "expect_manual_review": false, "notes": "Exact duplicate of DF-03; must be blocked by dedupe_key" }
+]
