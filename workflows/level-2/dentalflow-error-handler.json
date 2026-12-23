@@ -1,0 +1,52 @@
+{
+  "name": "DentalFlow - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "df-err-trigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json;\nconst exec = payload.execution ?? {};\nconst wf = payload.workflow ?? {};\nconst err = exec.error ?? {};\n\nreturn [{\n  json: {\n    error_title: String(err.message ?? 'Unknown workflow error').slice(0, 200),\n    workflow_name: String(wf.name ?? 'Unknown workflow'),\n    failed_step: String(exec.lastNodeExecuted ?? 'Unknown step'),\n    inquiry_ref: '',\n    execution_id: String(exec.id ?? 'N/A')\n  }\n}];"
+      },
+      "id": "df-err-format",
+      "name": "Format Error Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "title": "={{ $json.error_title }}",
+        "options": {}
+      },
+      "id": "df-err-notion",
+      "name": "Log to Notion Error Log",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [680, 300]
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [[{ "node": "Format Error Record", "type": "main", "index": 0 }]]
+    },
+    "Format Error Record": {
+      "main": [[{ "node": "Log to Notion Error Log", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
