@@ -16,6 +16,11 @@ Live web app: **[https://dentalflow.umangraval.me](https://dentalflow.umangraval
 
 ---
 
+## Demo Video
+https://github.com/user-attachments/assets/4eb0d96a-47ed-4a4a-a65a-cff366351ccd
+
+
+
 ## Product Preview
 
 ![DentalFlow landing page with n8n workflow guardrails](docs/screenshots/landing-hero.png)
